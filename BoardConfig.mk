@@ -71,6 +71,13 @@ TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
 endif
 
 # DTB for vendor_boot / boot
+TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
+ifndef TARGET_PREBUILT_DTB
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+else
+BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
+endif
+
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
